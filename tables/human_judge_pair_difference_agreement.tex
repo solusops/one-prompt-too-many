@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Spearman correlations between human and judge per-pair
+\textsc{Full}$-$\textsc{Sharded} differences. Human ratings are averaged
+per response before differencing. Each row uses the same complete pairs
+for humans and all three judges.}
+\label{tab:paired_rank_agreement}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Dimension & Pairs & Claude & Gemini & ChatGPT \\
+\midrule
+Craft               & 50 & $-0.001$ & $-0.093$ & 0.391 \\
+Structure/coherence & 50 & 0.222 & 0.236 & 0.498 \\
+Originality         & 50 & 0.335 & 0.108 & 0.378 \\
+Genre effectiveness & 50 & 0.141 & 0.232 & 0.369 \\
+Characterization    & 47 & 0.272 & 0.157 & 0.382 \\
+\bottomrule
+\end{tabular}
+\end{table}

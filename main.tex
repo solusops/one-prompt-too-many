@@ -1,0 +1,133 @@
+\documentclass{article}
+
+% ==============================================================================
+% NeurIPS 2026 camera-ready workshop style
+% ==============================================================================
+\PassOptionsToPackage{square,numbers,sort&compress}{natbib}
+\usepackage[dblblindworkshop,final]{neurips_2026}
+\workshoptitle{NewInML Workshop}
+\makeatletter
+\renewcommand{\@noticestring}{\@workshoptitle\ at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026), Paris, France, 2026.}
+\makeatother
+% Let pages carry text alongside large floats instead of turning into
+% float-only pages with a few figures at the top and a large gap below.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{courier}
+\usepackage{microtype}
+
+% ==============================================================================
+% Graphics, Tables, & Utility Packages
+% ==============================================================================
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{upfront}{HTML}{0072B2}
+\definecolor{incremental}{HTML}{B85208}
+\definecolor{judgeClaude}{HTML}{246D90}
+\definecolor{judgeGemini}{HTML}{617188}
+\definecolor{judgeChatGPT}{HTML}{167660}
+\usepackage{enumitem}
+\usepackage{soul} % \hl{} highlighting used by the sharding-example figure
+\usepackage[most]{tcolorbox} % benchmark-example cards in the appendix
+
+% ==============================================================================
+% Custom Macros & Project Commands
+% ==============================================================================
+\input{macros/comments.tex}
+\input{macros/commands.tex}
+
+% ==============================================================================
+% Hyperlinks & Clever References (cleveref must be loaded AFTER hyperref)
+% ==============================================================================
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=green!50!black,
+    urlcolor=blue!80!black,
+    pdftitle={Does Multi-Turn Prompting Still Cost LLMs Creative Integrity?}
+}
+\usepackage{cleveref}
+
+% ==============================================================================
+% Document Title & Metadata
+% ==============================================================================
+\title{Does Multi-Turn Prompting Still Cost LLMs Creative Integrity?}
+
+\author{%
+    \makebox[.4\textwidth]{Anshuman Singh\thanks{Corresponding author.}} \\
+    SGT University \\
+    \texttt{anshumanr434@gmail.com}
+    \And
+    \makebox[.4\textwidth]{Abrar Eyasir} \\
+    University of Dhaka \\
+    \texttt{eyasir2047@gmail.com}
+    \AND
+    \makebox[.4\textwidth]{Haseeb Yaqoob} \\
+    NEDUET \\
+    \texttt{haseeb.yaqoob201@gmail.com}
+    \And
+    \makebox[.4\textwidth]{John Manavalan} \\
+    Metea Valley HS \\
+    \texttt{john.d.manavalan@gmail.com}
+}
+
+\date{}
+
+% ==============================================================================
+% Main Document Content
+% ==============================================================================
+\begin{document}
+
+\maketitle
+
+\input{sections/00_abstract.tex}
+\input{sections/01_introduction.tex}
+\input{sections/02_related_work.tex}
+\input{sections/03_methodology.tex}
+\input{sections/04_experiments.tex}
+\input{sections/05_discussion.tex}
+
+% ==============================================================================
+% Acknowledgments
+% ==============================================================================
+\begin{ack}
+
+We thank Synthica for bringing together the research team through its 2026
+Summer Institute of Science, Technology, and Engineering Research (SISTER).
+This work originated within the Artificial Intelligence and Machine Learning
+track of the summer school and was conducted without funding.
+
+Anshuman Singh led the study, developing the final research question,
+methodology, evaluation metrics, and experimental framework. He was
+responsible for all model generation experiments, the ChatGPT judge
+evaluations, statistical analysis, and manuscript preparation. The initial
+research direction and identification of the literature gap were led by Abrar
+Eyasir. Haseeb Yaqoob and John Manavalan supported the literature review and
+ran the Claude and Gemini judge evaluations. The human evaluations were
+carried out jointly by Abrar, Haseeb, and John.
+
+\end{ack}
+
+% ==============================================================================
+% Bibliography
+% ==============================================================================
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+% ==============================================================================
+% Appendix
+% ==============================================================================
+\input{sections/09_appendix.tex}
+
+\end{document}

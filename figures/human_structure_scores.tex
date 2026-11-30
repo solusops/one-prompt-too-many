@@ -1,0 +1,26 @@
+% Exact 50-pair overlap; endpoints are means of the matched response ratings.
+\begin{tikzpicture}[x=1.04cm,y=.82cm,font=\small]
+\fill[black!6,rounded corners=3pt] (8.95,.43) rectangle (11.7,4.91);
+\foreach \tick in {1,...,5} {
+  \draw[black!14] (0,\tick) -- (11.7,\tick);
+  \node[anchor=east,font=\footnotesize] at (-.10,\tick) {\tick};
+}
+\node[anchor=south west,font=\footnotesize] at (0,5.02) {Mean narrative structure score};
+\node[anchor=west,text=upfront,font=\footnotesize] at (7.20,5.24) {All at once};
+\node[anchor=west,text=incremental,font=\footnotesize] at (9.0,5.24) {One instruction at a time};
+\foreach \judge/\x/\full/\sharded in {
+  Claude/1.37/2.48/2.14,Gemini/4.36/3.40/2.62,ChatGPT/7.35/3.20/2.84} {
+  \draw[line width=.8pt,black!62] ({\x-.62},\full) -- ({\x+.62},\sharded);
+  \fill[upfront] ({\x-.62},\full) circle[radius=2.4pt];
+  \fill[incremental] ({\x+.62},\sharded) circle[radius=2.4pt];
+  \node[anchor=south,text=upfront] at ({\x-.62},\full) {\full};
+  \node[anchor=north,text=incremental] at ({\x+.62},\sharded) {\sharded};
+  \node[anchor=north] at (\x,.90) {\judge};
+}
+\draw[line width=1.45pt,black!88] (9.72,3.51) -- (10.96,2.99);
+\fill[upfront] (9.72,3.51) circle[radius=3.5pt];
+\fill[incremental] (10.96,2.99) circle[radius=3.5pt];
+\node[anchor=south,text=upfront,font=\small\bfseries] at (9.72,3.51) {3.51};
+\node[anchor=north,text=incremental,font=\small\bfseries] at (10.96,2.99) {2.99};
+\node[anchor=north,font=\small\bfseries] at (10.34,.90) {Human ratings};
+\end{tikzpicture}

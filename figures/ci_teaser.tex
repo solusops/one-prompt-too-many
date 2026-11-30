@@ -1,0 +1,37 @@
+\begin{tikzpicture}[
+  x=.973cm,y=1cm,font=\footnotesize,
+  panel/.style={rounded corners=4pt,fill=black!2,draw=black!12},
+  bubble/.style={rounded corners=3pt,inner xsep=5pt,inner ysep=4pt,
+    text width=4.95cm,align=left},
+  writer/.style={bubble,anchor=north east},
+  draft/.style={bubble,anchor=north west,fill=white,draw=black!17}
+]
+\draw[panel] (0,0) rectangle (7.00,4.95);
+\draw[panel] (7.25,0) rectangle (14.25,4.95);
+\node[anchor=west,text=upfront,font=\small\bfseries] at (.20,4.68)
+  {All at once};
+\node[anchor=west,text=incremental,font=\small\bfseries] at (7.45,4.68)
+  {One instruction at a time};
+
+\node[writer,fill=upfront!13] at (6.82,4.40)
+  {\textbf{Writer}\quad Write about a lighthouse keeper guiding a boat through
+   fog. Reveal that the boat sank a century ago.};
+\node[draft] at (.18,3.15)
+  {\textbf{Story}\quad Ada raised her lantern. The boat that sank a century
+   ago followed its light home.};
+
+\node[writer,fill=incremental!13] at (14.07,4.40)
+  {\textbf{Writer}\quad Write about a lighthouse keeper guiding a boat through fog.};
+\node[draft] at (7.43,3.45)
+  {\textbf{Draft}\quad Ada guided a boat built yesterday toward shore.};
+\node[writer,fill=incremental!22] at (14.07,2.55)
+  {\textbf{Late twist}\quad Reveal that the boat sank a century ago.};
+\node[draft] at (7.43,1.65)
+  {\textbf{Revised draft}\quad Ada guided the boat, \textbf{built yesterday},
+   to shore.\\It \textbf{sank a century ago}.};
+
+\node[anchor=west,text=upfront] at (.20,.25)
+  {\textbf{100\%} reference performance};
+\node[anchor=west,text=incremental] at (7.45,.25)
+  {\textbf{67.0--69.4\%} Creative Integrity retained};
+\end{tikzpicture}

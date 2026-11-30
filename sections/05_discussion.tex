@@ -1,0 +1,82 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Instruction adherence and narrative coherence}
+
+The equal-adherence results expose a limitation in conventional
+instruction-following evaluations. Even when the model achieves the same
+aggregate adherence score under both delivery conditions, the quality of the
+resulting narrative differs. This is particularly evident in Claude and
+Gemini's evaluations, where the coherence gap remains comparable to that
+observed across the entire benchmark.
+
+Evaluating requirements individually can establish whether a model has
+incorporated the requested elements, but cannot establish whether the
+resulting narrative is internally consistent. This distinction also explains
+our choice of narrative coherence as a component of Creative Integrity,
+rather than treating all dimensions of writing quality as equally relevant to
+incremental instruction delivery.
+
+\subsection{Local revision and global planning}
+
+Incorporating an additional requirement into an existing narrative may require
+reconsidering decisions made throughout the story. Previous work on narrative
+generation has demonstrated the benefits of explicit planning, recursive
+revision and outline control \citep{yao2019planwrite,yang2022re3,yang2023doc}.
+
+\Cref{fig:weaver} illustrates a possible failure of this process. In the
+\textsc{Full} response, the rival's diminishing mastery establishes why Elara
+took the technique and connects the accusation to the subsequent reveal. In
+the \textsc{Sharded} response, the accusation and reveal concern different
+characters whose relationship remains unexplained. The incremental response
+introduces the intended reveal but fails to establish its connection to the
+accusation, weakening both the narrative and the resolution of the requested
+plot development.
+
+\begin{figure}[!htbp]
+\raggedright
+\input{figures/weaver_of_storms.tex}
+\caption{Excerpts from two versions of \emph{The Weaver of Storms}, generated
+by Gemma 4 12B. The highlighted passages show how the incremental version
+leaves the relationship between the accuser and the old master unresolved.}
+\label{fig:weaver}
+\end{figure}
+
+The variation in Creative Integrity retention across generators raises a
+further question about their ability to revise earlier generations. Gemma
+retains considerably more integrity than Granite and Mistral under all three
+evaluations. Investigating whether explicit narrative planning before each
+revision reduces these differences would help establish the role of planning
+in multi-turn degradation.
+
+\subsection{Reliability of creative-writing evaluation}
+
+Evaluator agreement varies depending on whether we compare absolute quality
+scores, aggregate degradation or individual story pairs. Despite substantial
+differences in absolute Creative Integrity scores, the three judges converge
+on similar estimates of relative degradation.
+
+This agreement becomes weaker when examining individual story pairs. Although
+Claude and Gemini recover the overall decline in narrative coherence, their
+correlations with human-rated differences are considerably weaker at the
+individual pair level. ChatGPT shows stronger agreement in ranking these
+differences.
+
+The disagreement over originality further demonstrates that conclusions about
+creative performance can depend on both the evaluator and the dimension being
+assessed. Aggregate agreement on Creative Integrity should therefore be
+understood alongside the results for individual writing-quality dimensions.
+
+\subsection{Limitations and open questions}
+
+Our interest was in how models respond to requirements introduced after
+writing has begun. We limited our experiments to short stories and introduced
+requirements over 5--9 turns, leaving open the question of how degradation
+develops over longer writing sessions. Similarly, our experiments do not
+establish whether larger, frontier models exhibit the same degree of
+degradation.
+
+The difficulty of evaluating creative writing is also apparent in the
+variation among human and automated ratings. While the decline in narrative
+coherence is consistent across evaluators, its magnitude depends on their
+judgments and our treatment of the ordinal rating scale.

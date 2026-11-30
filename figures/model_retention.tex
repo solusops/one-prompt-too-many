@@ -1,0 +1,29 @@
+% Point estimates and intervals from the three model-level tables in Appendix A.
+\begin{tikzpicture}[x=.079cm,y=.76cm,font=\small]
+\foreach \tick in {0,25,50,75,100} {
+  \draw[black!13] (\tick,-.22) -- (\tick,6.50);
+  \node[anchor=north,font=\footnotesize] at (\tick,-.25) {\tick\%};
+}
+\draw[dashed,black!55] (100,-.22) -- (100,6.50);
+\node[anchor=south east,font=\footnotesize] at (99,6.50) {All at once};
+\foreach \model/\y in {{Gemma 4 12B}/6,{Llama 3.1 8B}/5,{GPT-OSS 20B}/4,
+    {Qwen 3.5 9B}/3,{Granite 4 H Tiny}/2,{Mistral 7B}/1} {
+  \node[anchor=east] at (0,\y-.26) {\model};
+}
+\foreach \judge/\column in {Claude/107,Gemini/120,ChatGPT/134}
+  \node[anchor=south,text=judge\judge,font=\footnotesize\bfseries] at (\column,6.50) {\judge};
+\newcommand{\judgeRetentionBars}[4]{%
+  \foreach \row/\point/\lo/\hi in {#4} {
+    \fill[judge#1!68] (0,{\row-#2-.092}) rectangle (\point,{\row-#2+.092});
+    \draw[black!80,line width=.38pt]
+      (\lo,{\row-#2}) -- (\hi,{\row-#2})
+      (\lo,{\row-#2-.093}) -- (\lo,{\row-#2+.093})
+      (\hi,{\row-#2-.093}) -- (\hi,{\row-#2+.093});
+    \node[text=judge#1,font=\footnotesize] at (#3,{\row-.26}) {\point\%};
+  }
+}
+\judgeRetentionBars{Claude}{0}{107}{6/76.2/69.9/82.6,5/70.5/63.9/77.8,4/65.8/59.1/72.8,3/65.4/59.4/72.0,2/57.9/48.2/68.3,1/54.5/48.9/60.3}
+\judgeRetentionBars{Gemini}{.26}{120}{6/81.8/75.0/88.6,5/68.7/61.2/76.0,4/65.8/58.7/73.2,3/68.9/62.4/75.6,2/47.2/40.1/54.7,1/47.2/41.7/53.2}
+\judgeRetentionBars{ChatGPT}{.52}{134}{6/87.0/81.0/93.3,5/73.4/66.0/81.1,4/72.3/63.7/81.2,3/69.5/62.3/77.0,2/44.8/37.6/52.3,1/52.1/45.8/58.8}
+\node[anchor=north] at (50,-.66) {Creative Integrity retained};
+\end{tikzpicture}

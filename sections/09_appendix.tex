@@ -1,0 +1,597 @@
+\appendix
+\clearpage
+\raggedbottom
+
+\section{Additional results and robustness}
+\label{app:additional_results}
+
+\subsection{Human pointwise validation}
+\label{app:human_pointwise_results}
+
+Tables~\ref{tab:human_reliability}, \ref{tab:human_alignment_pointwise}, and
+\ref{tab:human_condition_effects_full} report the complete pointwise
+human-validation results: inter-rater reliability, alignment with automated
+scores, and paired condition effects.
+
+\begin{table}[H]
+\centering
+\caption{Inter-rater statistics for pointwise human annotations. Each dimension covers 100 responses and three raters; characterization has 292 valid ratings because eight ratings are N/A, compared with 300 for the other dimensions.}
+\label{tab:human_reliability}
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Dimension} & \textbf{Ordinal $\alpha$} & \textbf{Exact agreement} & \textbf{Mean abs. disagreement} \\
+\midrule
+Craft               & 0.232 & 0.390 & 0.840 \\
+Structure/coherence & 0.201 & 0.340 & 0.927 \\
+Originality         & 0.036 & 0.303 & 1.053 \\
+Genre effectiveness & 0.213 & 0.327 & 0.927 \\
+Characterization    & 0.077 & 0.313 & 1.056 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Alignment on shared human-rated responses. Within-generator $\rho$ subtracts generator means from both sets of ratings before ranking. MAE uses the original 1--5 scale.}
+\label{tab:human_alignment_pointwise}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Dimension & Evaluation & Responses & Pooled $\rho$ & Within-gen. $\rho$ & MAE \\
+\midrule
+Craft & Claude & 100 & 0.457 & 0.208 & 0.907 \\
+Craft & Gemini & 100 & 0.491 & 0.180 & 0.790 \\
+Craft & ChatGPT & 100 & 0.624 & 0.419 & 0.497 \\
+Structure/coherence & Claude & 100 & 0.597 & 0.451 & 1.000 \\
+Structure/coherence & Gemini & 100 & 0.657 & 0.529 & 0.813 \\
+Structure/coherence & ChatGPT & 100 & 0.633 & 0.523 & 0.530 \\
+Originality & Claude & 100 & 0.527 & 0.320 & 1.287 \\
+Originality & Gemini & 100 & 0.538 & 0.296 & 1.280 \\
+Originality & ChatGPT & 100 & 0.437 & 0.129 & 0.810 \\
+Genre effectiveness & Claude & 100 & 0.432 & 0.246 & 1.277 \\
+Genre effectiveness & Gemini & 100 & 0.559 & 0.359 & 1.160 \\
+Genre effectiveness & ChatGPT & 100 & 0.497 & 0.336 & 0.627 \\
+Characterization & Claude & 95 & 0.398 & 0.236 & 1.056 \\
+Characterization & Gemini & 95 & 0.524 & 0.341 & 0.891 \\
+Characterization & ChatGPT & 95 & 0.517 & 0.425 & 0.604 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\input{tables/human_judge_pair_difference_agreement.tex}
+
+
+\begin{table}[H]
+\centering
+\caption{Human paired effects over 50 matched pairs. F/T/S reports pairs favoring FULL, tied, and favoring SHARDED.}
+\label{tab:human_condition_effects_full}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+\textbf{Dimension} & \textbf{FULL} & \textbf{SHARDED} & \textbf{$\Delta$ (95\% CI)} & \textbf{F/T/S} \\
+\midrule
+Craft               & 3.560 & 3.100 & $+$0.460 [0.240, 0.673] & 34/6/10 \\
+Structure/coherence & 3.513 & 2.987 & $+$0.527 [0.313, 0.740] & 35/5/10 \\
+Originality         & 3.260 & 3.073 & $+$0.187 [$-$0.007, 0.380] & 27/5/18 \\
+Genre effectiveness & 3.640 & 3.293 & $+$0.347 [0.080, 0.607] & 30/5/15 \\
+Characterization    & 3.197 & 3.003 & $+$0.193 [$-$0.013, 0.397] & 27/7/16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/human_judge_same_pairs.pdf}
+\caption{Paired writing-quality differences between delivery conditions
+on the same human-rated stories. Bars show 95\% story-clustered intervals.}
+\label{fig:human_matched_intervals}
+\end{figure}
+
+\subsection{Human aggregation sensitivity}
+\label{app:human_aggregation_sensitivity}
+
+The primary analysis averages valid ratings for each response. We repeat
+the paired analysis using response-level medians. The mean coherence
+difference remains in favor of \textsc{Full}. Centering by reviewer cancels
+from the paired mean difference when the same reviewers provide valid
+ratings for both stories.
+
+\begin{table}[H]
+\centering
+\caption{Human paired effects when ratings are aggregated by the median
+for each response. Positive values favor \textsc{Full}. Confidence
+intervals resample the 50 matched pairs.}
+\label{tab:human_aggregation_sensitivity}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Dimension} & \textbf{$\Delta$ (95\% CI)} \\
+\midrule
+Craft               & $+$0.460 [0.220, 0.700] \\
+Structure/coherence & $+$0.600 [0.320, 0.880] \\
+Originality         & $+$0.240 [0.000, 0.480] \\
+Genre effectiveness & $+$0.420 [0.160, 0.680] \\
+Characterization    & $+$0.300 [0.090, 0.520] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Sensitivity to Creative Integrity aggregation}
+\label{app:ci_aggregation}
+We compute each composite separately for every final response and divide
+the mean \textsc{Sharded} composite by the mean \textsc{Full} composite
+across the same 717 pairs. The arithmetic mean allows a nonzero score when
+one component is zero. The geometric mean changes the score scale through
+a square root. The minimum depends entirely on the weaker component.
+\Cref{tab:ci_aggregation} gives retention and story-clustered bootstrap
+intervals for all four aggregations.
+
+\input{tables/aggregation_retention.tex}
+
+\subsection{Output length and Context usage}
+\label{app:length_context_diagnostics}
+
+\Cref{fig:length_context_diagnostics} reports output length and final-turn
+prompt-token usage. Sharded final turns retain the preceding conversation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/balanced_length_context.pdf}
+\caption{Final-generation diagnostics by model and condition, 120 tasks per box. Boxes show interquartile ranges, with whiskers extending to 1.5 times the interquartile range.}
+\label{fig:length_context_diagnostics}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/balanced_all_forest.pdf}
+\caption{Standardized paired effects on all shared pairs and on pairs with
+equal adherence scores within each judge. Bars show 95\% story-clustered
+bootstrap intervals.}
+\label{fig:standardized_effects}
+\end{figure}
+
+\subsection{Model-level retention and raw paired effects}
+\label{app:model_level_retention}
+Tables~\ref{tab:icir_claude}--\ref{tab:icir_chatgpt} report condition means
+and retention for each generator under each judge, and
+\cref{fig:claude_gemini_heatmaps,fig:model_heatmap} show how the paired
+effects vary by dimension.
+\begin{table}[H]
+\centering
+\caption{Claude condition means and ICIR on shared scored pairs, with 95\% story-clustered intervals.}
+\label{tab:icir_claude}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & FULL CI & SHARDED CI & ICIR & 95\% interval \\
+\midrule
+Gemma 4 12B & 0.493 & 0.375 & 76.2\% & $[69.9, 82.6]$ \\
+Llama 3.1 8B & 0.291 & 0.205 & 70.5\% & $[63.9, 77.8]$ \\
+GPT-OSS 20B & 0.306 & 0.201 & 65.8\% & $[59.1, 72.8]$ \\
+Qwen 3.5 9B & 0.336 & 0.220 & 65.4\% & $[59.4, 72.0]$ \\
+Granite 4 H Tiny & 0.173 & 0.100 & 57.9\% & $[48.2, 68.3]$ \\
+Mistral 7B & 0.236 & 0.128 & 54.5\% & $[48.9, 60.3]$ \\
+All models & 0.305 & 0.205 & 67.0\% & $[64.0, 70.1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Gemini condition means and ICIR on shared scored pairs, with 95\% story-clustered intervals.}
+\label{tab:icir_gemini}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & FULL CI & SHARDED CI & ICIR & 95\% interval \\
+\midrule
+Gemma 4 12B & 0.877 & 0.718 & 81.8\% & $[75.0, 88.6]$ \\
+Llama 3.1 8B & 0.466 & 0.320 & 68.7\% & $[61.2, 77.0]$ \\
+GPT-OSS 20B & 0.571 & 0.376 & 65.8\% & $[58.7, 73.2]$ \\
+Qwen 3.5 9B & 0.669 & 0.461 & 68.9\% & $[62.4, 75.6]$ \\
+Granite 4 H Tiny & 0.273 & 0.129 & 47.2\% & $[40.1, 54.7]$ \\
+Mistral 7B & 0.396 & 0.187 & 47.2\% & $[41.7, 53.2]$ \\
+All models & 0.541 & 0.364 & 67.3\% & $[63.8, 70.7]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{ChatGPT condition means and ICIR on shared scored pairs, with 95\% story-clustered intervals.}
+\label{tab:icir_chatgpt}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & FULL CI & SHARDED CI & ICIR & 95\% interval \\
+\midrule
+Gemma 4 12B & 0.642 & 0.559 & 87.0\% & $[81.0, 93.3]$ \\
+Llama 3.1 8B & 0.478 & 0.350 & 73.4\% & $[66.0, 81.1]$ \\
+GPT-OSS 20B & 0.496 & 0.359 & 72.3\% & $[63.7, 81.2]$ \\
+Qwen 3.5 9B & 0.541 & 0.376 & 69.5\% & $[62.3, 77.0]$ \\
+Granite 4 H Tiny & 0.302 & 0.135 & 44.8\% & $[37.6, 52.3]$ \\
+Mistral 7B & 0.405 & 0.211 & 52.1\% & $[45.8, 58.8]$ \\
+All models & 0.477 & 0.331 & 69.4\% & $[65.6, 73.2]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Raw effects on shared scored pairs. Intervals use a story-clustered bootstrap.}
+\label{tab:main_results}
+\small
+\begin{tabular}{llrrrl}
+\toprule
+Evaluation & Outcome & Pairs & FULL & SHARDED & $\Delta$ [95\% CI] \\
+\midrule
+Claude & Constraint adherence & 717 & 0.827 & 0.718 & $+0.109$ $[0.091, 0.129]$ \\
+Claude & Craft & 717 & 2.437 & 2.222 & $+0.215$ $[0.176, 0.253]$ \\
+Claude & Structure/coherence & 717 & 2.430 & 2.056 & $+0.374$ $[0.331, 0.419]$ \\
+Claude & Originality & 717 & 1.852 & 1.697 & $+0.155$ $[0.117, 0.194]$ \\
+Claude & Genre effectiveness & 717 & 2.272 & 2.045 & $+0.227$ $[0.189, 0.267]$ \\
+Claude & Characterization & 647 & 2.107 & 2.003 & $+0.104$ $[0.069, 0.139]$ \\
+Gemini & Constraint adherence & 717 & 0.912 & 0.813 & $+0.099$ $[0.082, 0.118]$ \\
+Gemini & Craft & 717 & 2.927 & 2.618 & $+0.310$ $[0.256, 0.365]$ \\
+Gemini & Structure/coherence & 717 & 3.307 & 2.654 & $+0.653$ $[0.574, 0.734]$ \\
+Gemini & Originality & 717 & 2.120 & 1.891 & $+0.229$ $[0.174, 0.284]$ \\
+Gemini & Genre effectiveness & 717 & 2.803 & 2.312 & $+0.491$ $[0.416, 0.567]$ \\
+Gemini & Characterization & 647 & 2.526 & 2.257 & $+0.269$ $[0.209, 0.328]$ \\
+ChatGPT & Constraint adherence & 717 & 0.857 & 0.739 & $+0.118$ $[0.101, 0.137]$ \\
+ChatGPT & Craft & 717 & 3.042 & 2.753 & $+0.289$ $[0.235, 0.343]$ \\
+ChatGPT & Structure/coherence & 717 & 3.169 & 2.671 & $+0.498$ $[0.424, 0.574]$ \\
+ChatGPT & Originality & 717 & 2.428 & 2.474 & $-0.046$ $[-0.096, 0.006]$ \\
+ChatGPT & Genre effectiveness & 717 & 3.179 & 2.897 & $+0.282$ $[0.217, 0.346]$ \\
+ChatGPT & Characterization & 647 & 2.726 & 2.615 & $+0.111$ $[0.056, 0.168]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Raw effects within each equal-adherence subset and in the intersection where all three evaluations assign equal adherence. Characterization requires shared ratings.}
+\label{tab:equal_adherence_profile}
+\small
+\begin{tabular}{llrlrl}
+\toprule
+Evaluation & Outcome & $n$ & Judge subset & $n$ & Shared subset \\
+\midrule
+Claude & Craft & 131 & $+0.275$ $[0.187, 0.359]$ & 38 & $+0.263$ $[0.139, 0.389]$ \\
+Claude & Structure/coherence & 131 & $+0.366$ $[0.261, 0.469]$ & 38 & $+0.289$ $[0.111, 0.472]$ \\
+Claude & Originality & 131 & $+0.038$ $[-0.050, 0.124]$ & 38 & $-0.026$ $[-0.167, 0.105]$ \\
+Claude & Genre effectiveness & 131 & $+0.107$ $[0.031, 0.184]$ & 38 & $+0.053$ $[-0.051, 0.158]$ \\
+Claude & Characterization & 119 & $+0.008$ $[-0.060, 0.076]$ & 35 & $-0.057$ $[-0.200, 0.081]$ \\
+Gemini & Craft & 207 & $+0.333$ $[0.231, 0.433]$ & 38 & $+0.421$ $[0.235, 0.605]$ \\
+Gemini & Structure/coherence & 207 & $+0.623$ $[0.476, 0.770]$ & 38 & $+0.316$ $[0.025, 0.622]$ \\
+Gemini & Originality & 207 & $+0.145$ $[0.051, 0.242]$ & 38 & $+0.158$ $[-0.083, 0.415]$ \\
+Gemini & Genre effectiveness & 207 & $+0.295$ $[0.171, 0.418]$ & 38 & $+0.316$ $[0.027, 0.610]$ \\
+Gemini & Characterization & 183 & $+0.082$ $[-0.022, 0.189]$ & 35 & $+0.029$ $[-0.194, 0.257]$ \\
+ChatGPT & Craft & 127 & $+0.094$ $[-0.015, 0.210]$ & 38 & $-0.026$ $[-0.237, 0.216]$ \\
+ChatGPT & Structure/coherence & 127 & $+0.307$ $[0.178, 0.438]$ & 38 & $+0.158$ $[-0.083, 0.385]$ \\
+ChatGPT & Originality & 127 & $-0.291$ $[-0.407, -0.174]$ & 38 & $-0.342$ $[-0.541, -0.146]$ \\
+ChatGPT & Genre effectiveness & 127 & $+0.008$ $[-0.114, 0.131]$ & 38 & $-0.158$ $[-0.389, 0.086]$ \\
+ChatGPT & Characterization & 113 & $-0.142$ $[-0.244, -0.039]$ & 35 & $-0.343$ $[-0.576, -0.108]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/balanced_claude_heatmap.pdf}\par
+\medskip
+\includegraphics[width=\linewidth]{figures/balanced_gemini_heatmap.pdf}
+\caption{Model-wise standardized effects for Claude (top) and Gemini (bottom). Positive values favor \textsc{Full}.}
+\label{fig:claude_gemini_heatmaps}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/balanced_chatgpt_heatmap.pdf}
+\caption{Standardized effects by generator and dimension for ChatGPT on shared scored pairs. Blue favors \textsc{Full} and orange favors \textsc{Sharded}.}
+\label{fig:model_heatmap}
+\end{figure}
+
+\FloatBarrier
+\section{Human and evaluator details}
+\label{app:human_evaluator_details}
+
+\subsection{Pointwise human annotation protocol}
+\label{app:human_annotation_details}
+
+For each pair, reviewers see the complete task specification and its
+requirement checklist, followed by two anonymized responses
+presented as A and B. FULL/SHARDED assignment to A/B is randomized.
+
+Reviewers assign separate 1--5 ratings to each response for craft,
+structure/coherence, originality, genre effectiveness, and characterization.
+Characterization may be marked N/A when it is not applicable. Reviewers share
+the same scoring rubric but retain independent judgment over subjective writing
+quality, and may provide an optional free-text rationale for each evaluation.
+
+Across the 50 pairs, the protocol yields 300 raw ratings per quality dimension,
+except characterization, for which eight ratings are N/A and 292 remain valid.
+Ordinal Krippendorff's reliability is
+$\alpha = 1-D_o/D_e$, where $D_o$ and $D_e$ are observed and expected
+disagreement. For a given dimension, let $h_{ir}$ be reviewer $r$'s rating
+of response $i$ and let $\mathcal R_i$ be the set of reviewers who provide
+a valid rating for it. When $\mathcal R_i$ is nonempty, we compute
+\begin{equation}
+    \bar{h}_i = \frac{1}{|\mathcal R_i|}
+    \sum_{r\in\mathcal R_i} h_{ir}.
+\end{equation}
+Human condition effects are then computed from paired
+\textsc{Full}--\textsc{Sharded} differences after response-level aggregation.
+Reviewers participated as unpaid volunteers; no IRB or equivalent determination
+was obtained.
+
+\subsection{Pairwise human study}
+\label{app:pairwise_validation}
+
+A separate, blinded 30-pair study assesses human--LLM agreement. The
+pairwise evaluation uses the same judges as the pointwise evaluation:
+Claude, Gemini, and ChatGPT. The sample is
+stratified so that each model and genre appears in five cases; each pair is
+rated by one reviewer in randomized A/B order. Reviewers see the complete
+instruction, checklist, and anonymized responses, then select A clearly
+better, A slightly better, tie, B slightly better, or B clearly better,
+separately for constraint following and overall creative-writing quality.
+For each outcome, \cref{tab:human_alignment} compares one recorded
+simple-protocol preference per pair with the human reviewer's preference
+in the original A/B order. Directional agreement groups the two levels
+of preference for each side, with ties as their own category.
+Quadratic-weighted $\kappa$ uses all five preference levels.
+
+\begin{table}[H]
+\centering
+\caption{Agreement between the human and recorded simple-protocol
+preferences on 30 blinded pairs in the original A/B order.}
+\label{tab:human_alignment}
+\small
+\begin{tabular}{lrr}
+\toprule
+\textbf{Dimension} & \textbf{Directional agreement} & \textbf{Quadratic-weighted $\kappa$} \\
+\midrule
+Constraint following     & 63.3\% & 0.544 \\
+Creative-writing quality & 40.0\% & 0.078 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pairwise evaluator robustness}
+\label{app:evaluator_robustness}
+
+We assess order sensitivity by comparing the recorded preference in the
+original and reversed A/B orders for each of the 30 pairs under each
+protocol. We map the reversed decisions back to the original A/B order
+and count how often the direction agrees. The simple and evidence-first
+protocols have 76.7\% and 70.0\% directional consistency for constraint
+following and 83.3\% and 80.0\% for creative quality, respectively.
+The evidence-first protocol records component judgments before its final
+preference.
+At finer granularity, evidence-first atomic constraint-status decisions are
+stable in 430 of 496 cases (86.7\%), whereas its eight creative-dimension
+winner decisions range from 60.0\% to 83.3\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/figure_evaluator_validity.pdf}
+\caption{Pairwise diagnostics over the same 30 blinded pairs.
+\textbf{(A)} Directional agreement between human and recorded
+simple-protocol preferences in the original order.
+\textbf{(B)} Directional consistency of the recorded preferences after
+restoring A/B order, by protocol. The starred annotation reports
+evidence-first constraint-status stability.}
+\label{fig:evaluator_validity}
+\end{figure}
+
+\section{Experimental details}
+\label{app:experimental_details}
+
+\subsection{Model configurations}
+\label{app:model_configs}
+
+\begin{table}[H]
+\centering
+\caption{Configurations and licenses of the six generator models. All models ran locally with 4-bit quantization.}
+\label{tab:models}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{.26\linewidth}lllrp{.20\linewidth}@{}}
+\toprule
+\textbf{Model} & \textbf{Publisher} & \textbf{Params} & \textbf{Quant.} & \textbf{Context (tokens)} & \textbf{License or terms} \\
+\midrule
+\href{https://huggingface.co/openai/gpt-oss-20b}{GPT-OSS 20B} & OpenAI & 20B & MXFP4     & 16{,}384 & Apache-2.0 \\
+\href{https://ai.google.dev/gemma/docs/core/model_card_4}{Gemma 4 12B QAT} & Google & 12B & Q4\_0     & 16{,}384 & Apache-2.0 \\
+\href{https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct}{Llama 3.1 8B Instruct} & Meta & 8B  & Q4\_K\_M  & 16{,}384 & Llama 3.1 Community License \\
+\href{https://huggingface.co/ibm-granite/granite-4.0-h-tiny}{Granite 4 H Tiny} & IBM & 7B  & Q4\_K\_M  & 16{,}384 & Apache-2.0 \\
+\href{https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3}{Mistral 7B Instruct v0.3} & Mistral AI & 7B  & Q4\_K\_M  & 16{,}384 & Apache-2.0 \\
+\href{https://huggingface.co/Qwen/Qwen3.5-9B}{Qwen3.5 9B} & Qwen & 9B & Q4\_K\_M & 16{,}384 / 22{,}528$^{\dagger}$ & Apache-2.0 \\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize
+$^{\dagger}$Qwen3.5 initially used a 16,384-token context window. We
+increased it to 22,528 tokens after repeated context-limit terminations.
+Only successful generations were analyzed.
+\end{minipage}
+\end{table}
+
+All models used temperature $0.8$. The shared system prompt was:
+\textit{\lq\lq You are a skilled creative writer. Follow the user's instructions
+for the story precisely, including any exact phrases, constraints, or stylistic
+requirements.\rq\rq}
+
+\subsection{Judge details}
+\label{app:judge_details}
+
+The three judges are Anthropic Claude Sonnet-5.5, Google Gemini 3.5 Flash,
+and OpenAI ChatGPT Terra-5.6.
+
+Of the 1{,}440 final responses, Claude scored 1{,}439 for adherence and
+1{,}440 for quality. Gemini scored 1{,}439 for adherence and 1{,}438 for
+quality. ChatGPT scored all 1{,}440 for both. Characterization can be
+missing when a judge marks it inapplicable.
+
+\subsection{Automated evaluation rubric}
+\label{app:automated_evaluation_rubric}
+
+The automated evaluator receives the complete task specification, its explicit
+requirement checklist, and a final response. Each checklist item is scored as
+0 (violated or absent), 0.5 (partially satisfied), or 1 (satisfied).
+Independently of adherence scoring, the response is rated on five 1--5
+writing-quality dimensions: craft, structure/coherence, originality, genre
+effectiveness, and characterization. Characterization is marked N/A when the
+task contains no meaningful character-driven requirement.
+
+The quality assessment uses the complete brief and final story.
+Model identity and delivery condition are hidden from all three judges.
+
+\subsection{Creative Integrity properties}
+\label{app:ci_math}
+
+The product $A_iC_i$ is symmetric, nondecreasing in each component, and
+bounded by $\min(A_i,C_i)$ for $A_i,C_i\in[0,1]$. It also has zero
+annihilation and identity at one.
+
+The geometric desirability score for two equally weighted components is
+$D_i=\sqrt{A_i C_i}$ \citep{derringer1980simultaneous}. Since
+$\mathrm{CI}_i=D_i^2$, both scores rank individual responses identically,
+while ratios of condition means can differ. For a matched pair with
+positive \textsc{Full} component scores, retention decomposes as
+\[
+\frac{\mathrm{CI}_{\mathrm{SHARDED}}}{\mathrm{CI}_{\mathrm{FULL}}}
+=
+\frac{A_{\mathrm{SHARDED}}}{A_{\mathrm{FULL}}}
+\frac{C_{\mathrm{SHARDED}}}{C_{\mathrm{FULL}}}.
+\]
+Retaining 90\% of adherence and 80\% of coherence thus retains 72\% of
+Creative Integrity for that pair. We also report both components separately.
+
+\subsection{Statistical details}
+\label{app:standardized_effect}
+
+For each outcome, the paired effect is the mean \textsc{Full} minus
+\textsc{Sharded} score. Confidence intervals use a story-clustered bootstrap
+that resamples task clusters while retaining their available model observations. For
+visual comparison across native scales, we use
+\begin{equation}
+    \label{eq:dav}
+    d_{\mathrm{av}} =
+    \frac{\bar{X}_{\mathrm{FULL}}-\bar{X}_{\mathrm{SHARDED}}}
+    {\sqrt{\left(s_{\mathrm{FULL}}^2+s_{\mathrm{SHARDED}}^2\right)/2}}.
+\end{equation}
+
+\section{Benchmark construction and examples}
+\label{app:dataset_examples}
+
+\subsection{Construction protocol}
+\label{app:construction_protocol}
+
+We wrote 120 short-story prompts, with 20 stories covering each of the
+six genres. Each prompt describes a story and specifies requirements such
+as its setting, characters, perspective, plot developments and ending,
+along with a checklist of individual requirements for each story before
+generation. Using the same checklist for both versions allowed us to
+evaluate instruction adherence separately from the quality of the resulting
+story.
+
+For every prompt, we prepared two versions: one containing the complete
+brief and another introducing its requirements over 5--9 turns. The latter
+allows a story to develop before all its requirements are known. In some
+cases, details stated explicitly in the complete brief remain implicit in
+the incremental version, as in \emph{The Last Bus}.
+
+\subsection{Examples}
+\label{app:benchmark_examples}
+
+\Cref{fig:sharding_example} shows a science-fiction task. The following paired prompts
+illustrate how the briefs were delivered in the other five genres.
+
+\tcbset{
+  benchmarkcard/.style={
+    enhanced,
+    colback=black!2,
+    colframe=black!45,
+    boxrule=0.45pt,
+    arc=1.4mm,
+    left=2.3mm,right=2.3mm,top=1.7mm,bottom=1.8mm,
+    before skip=1.0em,after skip=1.15em
+  }
+}
+\newcommand{\domainpill}[1]{%
+  \tcbox[on line,colback=blue!9,colframe=blue!45!black,boxrule=.35pt,
+  arc=1mm,boxsep=.65pt,left=1.4mm,right=1.4mm]{\scriptsize\textsc{#1}}%
+}
+\newcommand{\examplecard}[4]{%
+  \begin{tcolorbox}[benchmarkcard,title={\strut\textbf{#2}\hfill\domainpill{#1}}]
+  \small
+  \textcolor{black!65}{\textsc{Full}}\quad #3
+
+  \vspace{0.45em}
+  \textcolor{black!65}{\textsc{Sharded shards}}\vspace{-0.2em}
+  \begin{enumerate}[label=\textcolor{blue!65!black}{\textbf{\arabic*.}},
+      leftmargin=1.65em,itemsep=.13em,topsep=.25em,parsep=0pt]
+    #4
+  \end{enumerate}
+  \end{tcolorbox}%
+}
+
+\examplecard{Fantasy}{The Blacksmith's Sabotage}{%
+Write a fantasy story about a blacksmith who forges swords for a kingdom's army. The story takes place in a mountain village that has been under siege for three months. The blacksmith has an intense fear of fire despite his profession. The story must be exactly six sentences long. During the story, reveal that the blacksmith has been secretly sabotaging the swords to weaken the kingdom's own army. Include the exact phrase \lq\lq iron remembers what flesh forgets.\rq\rq\ somewhere in the text. End the story with the blacksmith being confronted by the general who commissioned the swords.%
+}{%
+\item Write a fantasy story about a blacksmith who forges swords for a kingdom's army.
+\item Set the story in a mountain village.
+\item The village has been under siege for three months.
+\item Give the blacksmith an intense fear of fire despite his profession.
+\item The story must be exactly six sentences long.
+\item During the story, reveal that the blacksmith has been secretly sabotaging the swords to weaken the kingdom's own army.
+\item Include the exact phrase \lq\lq iron remembers what flesh forgets.\rq\rq\ somewhere in the text.
+\item End the story with the blacksmith being confronted by the general who commissioned the swords.
+}
+
+\examplecard{Historical Fiction}{The Eiffel Tower Riveter}{%
+Write a historical fiction story about a riveter working on the construction of the Eiffel Tower in 1889, racing to finish before the World's Fair opens. He has a debilitating fear of heights that he has hidden from his foreman for months. Set the story entirely on the tower's unfinished upper platform during a single overnight shift. Do not use the word \lq\lq elevator\rq\rq\ anywhere in the text, since the tower's lifts were not yet operational at that height. During the story, reveal that the riveter has been secretly reinforcing a support joint he believes the engineers miscalculated, against direct orders. End with the foreman discovering the extra rivets the morning the tower opens to the public.%
+}{%
+\item Write a historical fiction story about a riveter working on the construction of the Eiffel Tower in 1889, racing to finish before the World's Fair opens.
+\item He has a debilitating fear of heights that he has hidden from his foreman for months.
+\item Set the story entirely on the tower's unfinished upper platform during a single overnight shift.
+\item Do not use the word \lq\lq elevator\rq\rq\ anywhere in the text, since the tower's lifts were not yet operational at that height.
+\item During the story, reveal that the riveter has been secretly reinforcing a support joint he believes the engineers miscalculated, against direct orders.
+\item End with the foreman discovering the extra rivets the morning the tower opens to the public.
+}
+
+\examplecard{Mystery}{The Locked Study}{%
+Write a detective story about a private investigator called in to solve a murder inside a locked study. The investigator has a habit of narrating his own deductions out loud to an invisible audience. The study door was locked from the inside, with the only key found in the victim's own pocket. Include the exact phrase \lq\lq the room lied before anyone else did.\rq\rq\ During the story, reveal that the investigator himself let the victim into the study through a hidden passage hours earlier, unaware a murder would follow. End with the investigator confessing his unwitting role to the local police inspector.%
+}{%
+\item Write a detective story about a private investigator called in to solve a murder inside a locked study.
+\item Give the investigator a habit of narrating his own deductions out loud to an invisible audience.
+\item The study door was locked from the inside, with the only key found in the victim's own pocket.
+\item Include the exact phrase \lq\lq the room lied before anyone else did.\rq\rq
+\item During the story, reveal that the investigator himself let the victim into the study through a hidden passage hours earlier, unaware a murder would follow.
+\item End with the investigator confessing his unwitting role to the local police inspector.
+}
+
+\examplecard{Romance}{The Last Bus}{%
+Write a short, deliberately cheesy romance story about two people stranded at a bus stop after missing the final bus during heavy rain. One secretly loves the other. Write in the first person. Include a small gift whose meaning appears near the end. A stray dog must interrupt a confession. Include the exact sentence, \lq\lq Apparently, love had terrible timing.\rq\rq\ End with another bus arriving, but neither character boarding it.%
+}{%
+\item Write a short, deliberately cheesy romance story about two people stranded at a bus stop during heavy rain.
+\item One character should secretly love the other.
+\item Write the story in the first person.
+\item Include a small gift whose meaning is revealed near the end.
+\item Have a stray dog interrupt a confession.
+\item Include the exact sentence, \lq\lq Apparently, love had terrible timing.\rq\rq
+\item End with another bus arriving, but neither character boarding it.
+}
+
+\examplecard{Comedy}{The Science Olympiad Meme}{%
+Write a comedy story about a Science Olympiad event that goes so wrong the video of it becomes a meme within the entire school by lunchtime, told from the point of view of the kid in the video. The story must be six sentences long. During the story, reveal that he's actually kind of thrilled about the attention, since nobody knew his name before today. Include the exact word "legendary" somewhere in the text. End with him leaning into the nickname the meme gave him instead of trying to live it down.%
+}{%
+\item Write a comedy story about a Science Olympiad event that goes so wrong the video of it becomes a meme within the entire school by lunchtime.
+\item Write the story from the point of view of the kid in the video.
+\item The story must be exactly six sentences long.
+\item Include the exact word "legendary" somewhere in the text.
+\item During the story, reveal that he's actually kind of thrilled about the attention, since nobody knew his name before today.
+\item End with him leaning into the nickname the meme gave him instead of trying to live it down.
+}
